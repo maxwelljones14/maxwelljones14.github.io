@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Programming of Articulated Motion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1 id="title"></h1>
+  <div class="authors">
+    <div class="author-row">
+      <span class="author"><a href="https://maxwelljon.es">Maxwell Jones</a><sup>1</sup></span>
+      <span class="author">Ashley Hu<sup>1</sup></span>
+      <span class="author"><a href="https://www.cs.cmu.edu/~rsalakhu/">Ruslan Salakhutdinov</a><sup>1</sup></span>
+      <span class="author"><a href="https://www.cs.cmu.edu/~junyanz/">Jun-Yan Zhu</a><sup>1</sup></span>
+    </div>
+    <div class="author-row">
+      <span class="author"><a href="https://fabiancaba.com">Fabian Caba Heilbron</a><sup>2</sup></span>
+      <span class="author"><a href="https://www.di.ens.fr/~josef/">Josef Sivic</a><sup>3</sup></span>
+      <span class="author"><a href="https://cusuh.github.io">Cusuh Ham</a><sup>2</sup></span>
+      <span class="author"><a href="https://bryanrussell.org">Bryan Russell</a><sup>2</sup></span>
+    </div>
+    <div class="affiliations"><sup>1</sup>Carnegie Mellon University <span class="sep"></span> <sup>2</sup>Adobe <span class="sep"></span> <sup>3</sup>Czech Technical University in Prague</div>
+  </div>
+  <nav class="links">
+    <a class="btn" href="#" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 0H8C6.9 0 6 .9 6 2V18C6 19.1 6.9 20 8 20H20C21.1 20 22 19.1 22 18V6L16 0M20 18H8V2H15V7H20V18M4 4V22H20V24H4C2.9 24 2 23.1 2 22V4H4M10 12H18V10H10M10 16H15V14H10Z"/></svg>arXiv</a>
+    <a class="btn" href="#" title="Coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+    <a class="btn" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 8v8l5-4-5-4zm9-5H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>Video</a>
+  </nav>
+  <p class="tldr">An LLM agent writes the scene and the actor's articulated motion as an <b>executable 3D program</b>.
+    A video model renders it into a video, and later edits revise the same program, so only the motion you asked to change is changed.</p>
+</header>
+
+<section id="teaser" class="wide">
+  <div class="stepper" id="teaser-steps"></div>
+  <div class="stage" id="teaser-stage"></div>
+</section>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>Recent video generation models can produce compelling motion from images and language, yet following precise sequences of articulated actions within a scene remains challenging. Existing motion controls such as 3D bounding boxes do not specify the relative motion of articulated parts, while direct video editing can alter motion and scene content that should remain unchanged or simply fail to perform the edit. We present a method that represents the scene and motion as an executable 3D program and retains it across edits. Given a scene photograph, an actor image, and a motion description, a vision tool-aided LLM agent constructs the scene and authors the actor's articulated motion. A video model synthesizes the final video from a render of the program and a scene reference. Subsequent instructions revise the same program before rendering the video again, enabling localized changes to the underlying motion. To help the agent write motions with appropriate contact and timing, we retrieve procedural motion code as in-context examples, which the agent adapts to the actor and scene. To evaluate our method, we present a new benchmark for scene-based motion generation and successive editing with diverse articulated subjects. In a user study, our method improves generation prompt following from 81.9% to 91.5% and edit success from 21.0% to 78.1% over direct video generation and editing, while better preserving unaffected video content. Compared with bounding-box control and neural motion authoring, our method achieves substantially higher geometric control adherence and motion naturalness, respectively. Fine-tuning an open-weight video model on synthetic motion-reference pairs further improves adherence to the authored motion.</p>
+</section>
+
+<section id="video">
+  <video class="overview" controls preload="metadata" playsinline src="Explainer_video.mp4"></video>
+</section>
+
+<section id="method" class="wide">
+  <h2>Method</h2>
+  <p class="lede">Step through the pipeline. Press play to advance automatically, or click a stage.</p>
+  <div class="stepper" id="method-steps"></div>
+  <div class="stage" id="method-stage"></div>
+  <p class="note">Code in this figure is simplified for illustration.</p>
+</section>
+
+<section id="baselines" class="wide">
+  <h2>Comparison to baselines</h2>
+  <p class="lede">Ours against one baseline at a time: the generated video, then successive edits of it. Pick an example, then switch the
+    baseline with the <b>Compare Ours against</b> buttons.
+    The control signal is what each method's video model receives; show it below each video or overlaid on it.</p>
+  <div id="baselines-body"></div>
+</section>
+
+<section id="retrieval" class="wide">
+  <h2>Motion retrieval</h2>
+  <p class="lede">The agent retrieves procedural motion code from a library as in-context examples and adapts it to the actor and scene.
+    In a user study, raters preferred the retrieval-augmented result in <b>62.7%</b> of comparisons with human or animal actors.</p>
+  <div class="tabs" id="retrieval-tabs"></div>
+  <div id="retrieval-body"></div>
+</section>
+
+<section id="interaction" class="wide">
+  <h2>Multi-object and scene interaction</h2>
+  <p class="lede">A program can hold several actors that interact with each other and with the scene. Here a robot arm stacks blocks while a gecko
+    climbs the tower. Each edit revises the same program, changing the stacking order, the height of the tower, and how the arm and the gecko interact.
+    Step through the generation and the three edits, or click a stage.</p>
+  <div class="stepper" id="interaction-steps"></div>
+  <div class="stage" id="interaction-stage"></div>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <pre>@misc{jones2026agentic,
+  title  = {Agentic Programming of Articulated Motion for Video Authoring and Editing},
+  author = {Jones, Maxwell and Hu, Ashley and Salakhutdinov, Ruslan and Zhu, Jun-Yan and
+            Caba Heilbron, Fabian and Sivic, Josef and Ham, Cusuh and Russell, Bryan},
+  year   = {2026}
+}</pre>
+</section>
+
+<footer>Page template written for this submission. Videos are muted. Videos shown together play in sync: use the play bar under them, or click any of them to pause.</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
