@@ -326,3 +326,13 @@ body.instant .fade, body.instant .try-hint, body.instant .next-btn, body.instant
 body.instant .after-typing { opacity: 1; transform: none; transition: none; }
 /* retrieval: program renders (960x588) and videos (960x540) are cropped to one 16:9 frame so all four cells match */
 .ret-grid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+
+/* Bigger dropdown triangles on the code boxes in the teaser and multi-object figures (12-14). */
+#teaser details.codewrap > summary, #interaction details.codewrap > summary { list-style: none; display: flex; align-items: center; gap: .5rem; }
+#teaser details.codewrap > summary::-webkit-details-marker, #interaction details.codewrap > summary::-webkit-details-marker { display: none; }
+#teaser details.codewrap > summary::before, #interaction details.codewrap > summary::before {
+  content: ""; flex: none; width: 0; height: 0;
+  border-style: solid; border-width: .58em 0 .58em 1em; border-color: transparent transparent transparent currentColor;
+  transition: transform .15s ease;
+}
+#teaser details.codewrap[open] > summary::before, #interaction details.codewrap[open] > summary::before { transform: rotate(90deg); }
