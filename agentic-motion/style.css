@@ -28,7 +28,7 @@ h2 { font-size: 1.6rem; margin: 0 0 .6rem; letter-spacing: -.01em; }
 .tldr { max-width: 760px; margin: 1.2rem auto 0; font-size: 1.05rem; }
 .lede { color: #3b3b40; margin-top: 0; }
 .note { color: var(--muted); font-size: .85rem; }
-.library { margin-bottom: 1rem; }
+.library { max-width: 688px; margin: 0 auto 1rem; } /* 80% of the explainer video's 860px */
 .overview { display: block; width: 100%; aspect-ratio: 16/9; border-radius: var(--radius); background: #000; }
 .placeholder { aspect-ratio: 16/9; border: 2px dashed var(--line); border-radius: var(--radius); display: grid; place-items: center; color: var(--muted); }
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem 3rem; }
