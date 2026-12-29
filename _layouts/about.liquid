@@ -68,10 +68,12 @@ layout: default
     {% endif %}
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      <details class="news-dropdown" open>
+        <summary>
+          <h2>news</h2>
+        </summary>
+        {% include news.liquid limit=true %}
+      </details>
     {% endif %}
     {% if site.newsletter.enabled and site.footer_fixed %}
       {% include scripts/newsletter.liquid center=true %}
